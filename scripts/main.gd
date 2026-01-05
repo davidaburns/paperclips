@@ -14,4 +14,5 @@ func _process(delta: float) -> void:
 	
 func add_paperclips(amount: BigInteger):
 	paper_clips_count = paper_clips_count.add(amount)
-	paper_clips_label.text = "Paperclips %s" % paper_clips_count.as_decimal_string()
+	if Engine.get_frames_drawn() % 3 == 0:
+		paper_clips_label.text = "Paperclips %s" % paper_clips_count.as_decimal_string()
