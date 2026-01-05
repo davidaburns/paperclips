@@ -1,0 +1,7 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://c5j5x0mvkh7jp"]
+
+[ext_resource type="FontFile" uid="uid://cdiistd556iyk" path="res://themes/fonts/final-fantasy-vii-pro.otf" id="1_twaeg"]
+
+[resource]
+default_font = ExtResource("1_twaeg")
+default_font_size = 0

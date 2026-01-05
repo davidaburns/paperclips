@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://db46lpmmypjyu"]
+
+[ext_resource type="Script" uid="uid://cjalt83d0ue2x" path="res://scripts/main.gd" id="1_elqb8"]
+[ext_resource type="Theme" uid="uid://c5j5x0mvkh7jp" path="res://themes/fantasy.tres" id="2_rvslj"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_elqb8")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 682.0
+offset_bottom = 59.0
+theme = ExtResource("2_rvslj")
+theme_override_font_sizes/font_size = 64
+text = "0"
+horizontal_alignment = 1
