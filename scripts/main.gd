@@ -1,18 +1,35 @@
 extends Node2D
 
-@onready 
-var paper_clips_label: Label = $Label
-
-@onready
-var paper_clips_count: BigInteger = BigInteger.zero()
+@onready var paperclips_label: Label = $PaperclipsLbl
+@onready var available_funds_label: Label = $AvailableFundsLbl
+@onready var unsold_inventory_label: Label = $UnsoldInventoryLbl
 
 func _ready() -> void:
-	paper_clips_label.text = paper_clips_count.as_string()
+	var initial_amount: BigInteger = BigInteger.zero()
+	var initial_currency: Currency = Currency.zero()
+	
+	add_paperclips(initial_amount)
+	add_unsold_inventory(initial_amount)
+	add_funds(initial_currency)
+	
 
 func _process(delta: float) -> void:
-	add_paperclips(BigInteger.from_int(int(delta * 10000 * Time.get_ticks_msec())))
+	pass
+
+func _on_make_paperclip_btn_pressed():
+	var amount: BigInteger = BigInteger.one()
+	add_paperclips(amount)
+	add_unsold_inventory(amount)
 	
 func add_paperclips(amount: BigInteger):
-	paper_clips_count = paper_clips_count.add(amount)
-	if Engine.get_frames_drawn() % 3 == 0:
-		paper_clips_label.text = "Paperclips %s" % paper_clips_count.as_decimal_string()
+	GameState.paperclips = GameState.paperclips.add(amount)
+	paperclips_label.text = "Paperclips %s" % GameState.paperclips.as_decimal_string()
+
+func add_unsold_inventory(amount: BigInteger):
+	GameState.unsold_paperclips = GameState.unsold_paperclips.add(amount)
+	unsold_inventory_label.text = "Unsold Inventory: %s" % GameState.unsold_paperclips.to_string()
+	
+func add_funds(amount: Currency):
+	GameState.money = GameState.money.add(amount)
+	available_funds_label.text = "Available Funds: $%s" % GameState.money.to_string()
+	
